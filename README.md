@@ -12,7 +12,7 @@ Platformë dixhitale leximi në Java me plane abonimi, libra dhe pikë leximi.
 | Irina Caca | Irinacaca07 |
 | Klea Celiku| Kleaceliku09 |
 
-Repository: 
+Repository: https://github.com/Hidaya-Shkurti/PROJECT_CARD.md
 
 ## Ideja
 
