@@ -1,4 +1,6 @@
+
 import java.util.ArrayList;
+import java.util.Iterator;
 
 public class ReadingPlatform {
 
@@ -7,13 +9,14 @@ public class ReadingPlatform {
     private int totalPoints;
     private int completedItems;
 
- public ReadingPlatform(PlanType activePlan) {
+    public ReadingPlatform(PlanType activePlan) {
         this.catalog = new ArrayList<>();
         this.activePlan = activePlan;
         this.totalPoints = 0;
         this.completedItems = 0;
     }
- public void addItem(ReadingItem item) {
+
+    public void addItem(ReadingItem item) {
         if (item == null) {
             System.out.println("Artikulli nuk eshte valid!");
             return;
@@ -22,10 +25,20 @@ public class ReadingPlatform {
         catalog.add(item);
         System.out.println("Artikulli u shtua me sukses!");
     }
-public void removeItem(int id) {
-        for (ReadingItem item : catalog) {
+
+    public void removeItem(int id) {
+        Iterator<ReadingItem> iterator = catalog.iterator();
+
+        while (iterator.hasNext()) {
+            ReadingItem item = iterator.next();
+
             if (item.getId() == id) {
-                catalog.remove(item);
+                if (item.isRead()) {
+                    completedItems--;
+                    totalPoints -= item.calculatePoints();
+                }
+
+                iterator.remove();
                 System.out.println("Artikulli u hoq me sukses!");
                 return;
             }
@@ -33,7 +46,8 @@ public void removeItem(int id) {
 
         System.out.println("Artikulli nuk u gjet!");
     }
- public void displayCatalog() {
+
+    public void displayCatalog() {
         if (catalog.isEmpty()) {
             System.out.println("Katalogu eshte bosh!");
             return;
@@ -47,6 +61,10 @@ public void removeItem(int id) {
     }
 
     public ReadingItem searchItem(String title) {
+        if (title == null) {
+            return null;
+        }
+
         for (ReadingItem item : catalog) {
             if (item.getTitle().equalsIgnoreCase(title)) {
                 return item;
@@ -69,7 +87,6 @@ public void removeItem(int id) {
     }
 
     public void completeItem(int id) {
-
         ReadingItem item = null;
 
         for (ReadingItem current : catalog) {
@@ -86,6 +103,11 @@ public void removeItem(int id) {
 
         if (item.isRead()) {
             System.out.println("Ky artikull eshte perfunduar me pare!");
+            return;
+        }
+
+        if (activePlan == null) {
+            System.out.println("Nuk keni nje plan aktiv!");
             return;
         }
 
