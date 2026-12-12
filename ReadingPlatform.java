@@ -1,19 +1,20 @@
+package readingplatform;
 
 import java.util.ArrayList;
-import java.util.Iterator;
+import java.util.List;
+import digitalreading.ReadingItem;
+import digitalreading.PlanType;
 
 public class ReadingPlatform {
 
-    private ArrayList<ReadingItem> catalog;
-    private PlanType activePlan;
+    private List<ReadingItem> catalog;
+    private PlanType currentPlan;
     private int totalPoints;
-    private int completedItems;
 
-    public ReadingPlatform(PlanType activePlan) {
+    public ReadingPlatform(PlanType currentPlan) {
         this.catalog = new ArrayList<>();
-        this.activePlan = activePlan;
+        this.currentPlan = currentPlan;
         this.totalPoints = 0;
-        this.completedItems = 0;
     }
 
     public void addItem(ReadingItem item) {
@@ -22,131 +23,108 @@ public class ReadingPlatform {
             return;
         }
 
-        catalog.add(item);
-        System.out.println("Artikulli u shtua me sukses!");
-    }
-
-    public void removeItem(int id) {
-        Iterator<ReadingItem> iterator = catalog.iterator();
-
-        while (iterator.hasNext()) {
-            ReadingItem item = iterator.next();
-
-            if (item.getId() == id) {
-                if (item.isRead()) {
-                    completedItems--;
-                    totalPoints -= item.calculatePoints();
-                }
-
-                iterator.remove();
-                System.out.println("Artikulli u hoq me sukses!");
+        for (ReadingItem existing : catalog) {
+            if (existing.getId() == item.getId()) {
+                System.out.println("Artikulli ekziston ne katalog!");
                 return;
             }
         }
 
-        System.out.println("Artikulli nuk u gjet!");
+        catalog.add(item);
+        System.out.println("Artikulli u shtua me sukses!");
     }
 
-    public void displayCatalog() {
-        if (catalog.isEmpty()) {
-            System.out.println("Katalogu eshte bosh!");
-            return;
+    public List<ReadingItem> searchByKeyword(String keyword) {
+        List<ReadingItem> results = new ArrayList<>();
+
+        if (keyword == null || keyword.trim().isEmpty()) {
+            return results;
         }
 
-        System.out.println("----- KATALOGU I LEXIMIT -----");
+        String search = keyword.trim().toLowerCase();
 
         for (ReadingItem item : catalog) {
-            System.out.println(item);
-        }
-    }
-
-    public ReadingItem searchItem(String title) {
-        if (title == null) {
-            return null;
-        }
-
-        for (ReadingItem item : catalog) {
-            if (item.getTitle().equalsIgnoreCase(title)) {
-                return item;
+            if (item.getTitle().toLowerCase().contains(search)
+                    || item.getAuthor().toLowerCase().contains(search)) {
+                results.add(item);
             }
         }
 
-        return null;
+        return results;
     }
 
-    public void changePlan(PlanType newPlan) {
-        if (newPlan == null) {
+    public List<ReadingItem> getAllItems() {
+        return new ArrayList<>(catalog);
+    }
+
+    public List<ReadingItem> getCompletedItems() {
+        List<ReadingItem> completed = new ArrayList<>();
+
+        for (ReadingItem item : catalog) {
+            if (item.isRead()) {
+                completed.add(item);
+            }
+        }
+
+        return completed;
+    }
+
+    public void setCurrentPlan(PlanType currentPlan) {
+        if (currentPlan == null) {
             System.out.println("Plani nuk eshte valid!");
             return;
         }
 
-        activePlan = newPlan;
-
+        this.currentPlan = currentPlan;
         System.out.println("Plani u ndryshua me sukses!");
-        System.out.println("Plani aktual: " + activePlan);
     }
 
-    public void completeItem(int id) {
-        ReadingItem item = null;
+    public boolean readItem(int itemId) {
+        ReadingItem selectedItem = null;
 
-        for (ReadingItem current : catalog) {
-            if (current.getId() == id) {
-                item = current;
+        for (ReadingItem item : catalog) {
+            if (item.getId() == itemId) {
+                selectedItem = item;
                 break;
             }
         }
 
-        if (item == null) {
+        if (selectedItem == null) {
             System.out.println("Artikulli nuk u gjet!");
-            return;
+            return false;
         }
 
-        if (item.isRead()) {
-            System.out.println("Ky artikull eshte perfunduar me pare!");
-            return;
+        if (selectedItem.isRead()) {
+            System.out.println("Artikulli eshte lexuar me pare!");
+            return false;
         }
 
-        if (activePlan == null) {
-            System.out.println("Nuk keni nje plan aktiv!");
-            return;
+        if (currentPlan == null) {
+            System.out.println("Nuk keni plan aktiv!");
+            return false;
         }
 
-        if (completedItems >= activePlan.getMaxItems()) {
-            System.out.println("Keni arritur kufirin e artikujve!");
-            return;
+        if (getCompletedItems().size() >= currentPlan.getMaxItemsAllowed()) {
+            System.out.println("Keni arritur limitin e planit!");
+            return false;
         }
 
-        item.markAsRead();
+        selectedItem.markAsRead();
 
-        int points = item.calculatePoints();
-
+        int points = selectedItem.calculatePoints();
         totalPoints += points;
-        completedItems++;
 
-        System.out.println("Artikulli u perfundua me sukses!");
+        System.out.println("Artikulli u lexua me sukses!");
         System.out.println("Piket e fituara: " + points);
-    }
 
-    public void displayProgress() {
-        System.out.println("----- PROGRESI I LEXUESIT -----");
-        System.out.println("Plani aktiv: " + activePlan);
-        System.out.println("Artikuj te perfunduar: " + completedItems);
-        System.out.println("Pike totale: " + totalPoints);
+        return true;
     }
 
     public int getTotalPoints() {
         return totalPoints;
     }
 
-    public int getCompletedItems() {
-        return completedItems;
-    }
-
-    public PlanType getActivePlan() {
-        return activePlan;
-    }
-
-    public ArrayList<ReadingItem> getCatalog() {
-        return new ArrayList<>(catalog);
+    public PlanType getCurrentPlan() {
+        return currentPlan;
     }
 }
