@@ -75,18 +75,21 @@ Shton fushat bazë (id, title, author, minutesToRead, read) dhe konstruktorin.
 Shkruan getter-at (getId(), getTitle(), getAuthor(), getMinutesToRead(), isRead()) dhe metodën markAsRead().
 Përcakton metodën abstrakte calculatePoints() dhe metodën bazë getSummary().
 Pse nis e para: Ariselda dhe Irina kanë nevojë për këtë skedar që kodi i tyre të kompilohet pa gabime.
+
 2. Ariselda — PictureBook.java, AudioStory.java dhe PlanType.java
 Skedarët: PictureBook.java, AudioStory.java, PlanType.java
 Çfarë ndërton:
 PictureBook: Trashëgon (extends) ReadingItem, shton pageCount dhe zbaton calculatePoints() (pageCount * 2).
 AudioStory: Trashëgon (extends) ReadingItem, shton narrator dhe zbaton calculatePoints() (minutesToRead * 3 + 20).
 PlanType: Ndërton enum-in me planet FREE, BASIC dhe UNLIMITED, së bashku me çmimin mujor (getMonthlyPrice()) dhe limitin maksimal (getMaxItemsAllowed()).
+
 3. Irina — ReadingPlatform.java
 Skedari: ReadingPlatform.java
 Çfarë ndërton:
 Mban listën e librave/tregimeve (List<ReadingItem> catalog), planin aktiv (currentPlan) dhe pikët totale (totalPoints).
 Shkruan metodat për shtimin e artikujve (addItem), kërkimin (searchByKeyword), listimin (getAllItems, getCompletedItems) dhe ndërrimin e planit (setCurrentPlan).
 Ndërton logjikën kryesore te readItem(itemId) që kontrollon nëse artikulli ekziston, nëse është lexuar më parë dhe nëse lejohet nga limiti i planit aktiv.
+
 4. Hidaya — Main.java
 Skedari: Main.java
 Çfarë ndërton:
@@ -94,3 +97,6 @@ Ndërton menynë interaktive në konsolë me ciklin while dhe switch për të 5 
 Shkruan metodën readInt(...) me Scanner që programi të mos bjerë (crash) nëse përdoruesi fut tekst në vend të numrit.
 Mbush katalogun fillestar me libra dhe tregime shembull (seedSampleData) që ekipi ta testojë programin menjëherë.
 
+**- Si u përdor AI:** Ekipi ynë ka përdorur asistent AI si mbështetje gjatë zhvillimit të projektit për të sqaruar koncepte të Programimit të Orientuar nga Objektet (OOP), për të zgjidhur gabime konfigurimi/kompilimi në Eclipse, për të rishikuar strukturën e klasave dhe për të ndihmuar në strukturimin e dokumentacionit dhe prezantimit.  
+
+**- Përgjegjësia dhe kuptimi i kodit: **Çdo vendim dizajni, testimi dhe rregullim i kodit është rishikuar, testuar dhe verifikuar nga anëtarët e ekipit në mjedisin tonë lokal. Asnjë anëtar nuk dorëzon kod pa e kuptuar funksionimin e tij.
