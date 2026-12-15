@@ -1,0 +1,24 @@
+package digitalreading;
+
+public class PictureBook extends ReadingItem {
+    private final int pageCount;
+
+    public PictureBook(int id, String title, String author, int minutesToRead, int pageCount) {
+        super(id, title, author, minutesToRead);
+        this.pageCount = pageCount;
+    }
+
+    public int getPageCount() {
+        return pageCount;
+    }
+
+    @Override
+    public int calculatePoints() {
+        return pageCount * 2;
+    }
+
+    @Override
+    public String toString() {
+        return super.toString() + " | Lloji: Libër me figura (" + pageCount + " faqe)";
+    }
+}
