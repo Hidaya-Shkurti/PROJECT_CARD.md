@@ -96,3 +96,71 @@ Skedari: Main.java
 Ndërton menynë interaktive në konsolë me ciklin while dhe switch për të 5 veprimet e programit.
 Shkruan metodën readInt(...) me Scanner që programi të mos bjerë (crash) nëse përdoruesi fut tekst në vend të numrit.
 Mbush katalogun fillestar me libra dhe tregime shembull (seedSampleData) që ekipi ta testojë programin menjëherë.
+
+## Class Diagram
+
+```mermaid
+classDiagram
+    class ReadingPlatform {
+        -List~ReadingItem~ catalog
+        -PlanType currentPlan
+        -int totalPoints
+        +ReadingPlatform(currentPlan)
+        +addItem(item) void
+        +searchByKeyword(keyword) List~ReadingItem~
+        +getAllItems() List~ReadingItem~
+        +getCompletedItems() List~ReadingItem~
+        +setCurrentPlan(currentPlan) void
+        +readItem(itemId) boolean
+        +getTotalPoints() int
+        +getCurrentPlan() PlanType
+    }
+
+    class ReadingItem {
+        <<abstract>>
+        -String id
+        -String title
+        -String author
+        -int minutesToRead
+        -boolean isRead
+        +getId() String
+        +getTitle() String
+        +getAuthor() String
+        +getMinutesToRead() int
+        +isRead() boolean
+        +markAsRead() void
+        +getSummary() String
+        +calculatePoints()* int
+    }
+
+    class PictureBook {
+        -int numberOfPages
+        +PictureBook(id, title, author, minutesToRead, numberOfPages)
+        +getNumberOfPages() int
+        +calculatePoints() int
+        +getSummary() String
+    }
+
+    class AudioStory {
+        -String narrator
+        +AudioStory(id, title, author, minutesToRead, narrator)
+        +getNarrator() String
+        +calculatePoints() int
+        +getSummary() String
+    }
+
+    class PlanType {
+        <<enumeration>>
+        FREE
+        BASIC
+        UNLIMITED
+        -double monthlyPrice
+        -int maxItems
+        +getMonthlyPrice() double
+        +getMaxItems() int
+    }
+
+    ReadingPlatform --> ReadingItem : manages catalog
+    ReadingPlatform --> PlanType : uses plan
+    ReadingItem <|-- PictureBook
+    ReadingItem <|-- AudioStory
