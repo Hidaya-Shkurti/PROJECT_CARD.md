@@ -98,6 +98,7 @@ Shkruan metodën readInt(...) me Scanner që programi të mos bjerë (crash) në
 Mbush katalogun fillestar me libra dhe tregime shembull (seedSampleData) që ekipi ta testojë programin menjëherë.
 
 ## Class Diagram
+![Class Diagram](class-diagram.png)
 
 ```mermaid
 classDiagram
