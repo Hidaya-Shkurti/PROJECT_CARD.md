@@ -96,7 +96,3 @@ Skedari: Main.java
 Ndërton menynë interaktive në konsolë me ciklin while dhe switch për të 5 veprimet e programit.
 Shkruan metodën readInt(...) me Scanner që programi të mos bjerë (crash) nëse përdoruesi fut tekst në vend të numrit.
 Mbush katalogun fillestar me libra dhe tregime shembull (seedSampleData) që ekipi ta testojë programin menjëherë.
-
-**- Si u përdor AI:** Ekipi ynë ka përdorur asistent AI si mbështetje gjatë zhvillimit të projektit për të sqaruar koncepte të Programimit të Orientuar nga Objektet (OOP), për të zgjidhur gabime konfigurimi/kompilimi në Eclipse, për të rishikuar strukturën e klasave dhe për të ndihmuar në strukturimin e dokumentacionit dhe prezantimit.  
-
-**- Përgjegjësia dhe kuptimi i kodit: **Çdo vendim dizajni, testimi dhe rregullim i kodit është rishikuar, testuar dhe verifikuar nga anëtarët e ekipit në mjedisin tonë lokal. Asnjë anëtar nuk dorëzon kod pa e kuptuar funksionimin e tij.
